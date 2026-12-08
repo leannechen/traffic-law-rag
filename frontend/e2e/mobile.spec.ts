@@ -23,7 +23,7 @@ test('手機：兩個分頁，點引用標記開條文抽屜，上一則／下�
 
   // 過程與依據分頁：預設展開、直式列表
   await page.getByRole('tab', { name: '過程與依據' }).click()
-  await expect(page.getByRole('list', { name: '處理步驟' }).getByRole('listitem')).toHaveCount(5)
+  await expect(page.getByRole('list', { name: '處理步驟' }).getByRole('listitem')).toHaveCount(4)
   await expect(page.getByRole('complementary', { name: '依據' })).toContainText('已引用 2')
 })
 

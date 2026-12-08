@@ -55,8 +55,8 @@ test.describe('問答', () => {
     await expect(page.getByText('資料範圍內找不到相關規定')).toBeVisible()
     await expect(page.getByText('0.20 ＜ 門檻 0.40')).toBeVisible()
     const steps = page.getByRole('list', { name: '處理步驟' })
-    await expect(steps.getByRole('listitem').nth(2)).toContainText('相關度不足')
-    await expect(steps.getByRole('listitem').nth(3)).toContainText('略過')
+    await expect(steps.getByRole('listitem').nth(1)).toContainText('相關度不足')
+    await expect(steps.getByRole('listitem').nth(2)).toContainText('略過')
     await expect(page.getByRole('complementary', { name: '收錄範圍' })).toContainText(
       '測試用處罰條例',
     )
@@ -77,13 +77,13 @@ test.describe('問答', () => {
     const toggle = page.getByRole('button', { name: /檢索過程/ })
     const steps = page.getByRole('list', { name: '處理步驟' })
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    await expect(toggle).toContainText('5 個步驟完成')
-    await expect(steps.getByRole('listitem')).toHaveCount(5)
+    await expect(toggle).toContainText('4 個步驟完成')
+    await expect(steps.getByRole('listitem')).toHaveCount(4)
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await expect(steps).toHaveCount(0)
     await toggle.click()
-    await expect(steps.getByRole('listitem')).toHaveCount(5)
+    await expect(steps.getByRole('listitem')).toHaveCount(4)
   })
 })
 

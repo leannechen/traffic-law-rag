@@ -26,7 +26,7 @@ type Props = {
   variant?: 'full' | 'compact'
 }
 
-/** 流程圖的簡化替代版：五個步驟，桌面橫排、手機直式列表。 */
+/** 流程圖的簡化替代版：四個步驟，桌面橫排、手機直式列表。 */
 export function PipelineSteps({ steps, variant = 'full' }: Props) {
   return (
     <ol

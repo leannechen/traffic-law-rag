@@ -24,16 +24,6 @@ type HowStep = { title: string; text: string; icon: ReactNode }
 
 const HOW: HowStep[] = [
   {
-    title: '改寫問題',
-    text: '把口語轉成法律用語查詢（目前預設關閉）',
-    icon: (
-      <Icon size={26} strokeWidth={1.6}>
-        <path d="M12 20h9" />
-        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-      </Icon>
-    ),
-  },
-  {
     title: '檢索條文',
     text: '用語意向量找出最相近的前幾名',
     icon: (

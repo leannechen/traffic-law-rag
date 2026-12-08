@@ -1,6 +1,6 @@
 import type { AskState } from '../ask/askReducer'
 
-export type StepId = 'rewrite' | 'retrieve' | 'gate' | 'generate' | 'validate'
+export type StepId = 'retrieve' | 'gate' | 'generate' | 'validate'
 
 /** 等待／進行中／完成／略過／相關度不足（拒答時停在這一步），外加「已停止」。 */
 export type StepStatus = 'waiting' | 'running' | 'done' | 'skipped' | 'insufficient' | 'stopped'
@@ -14,10 +14,9 @@ export type PipelineStep = {
   durationMs: number | null
 }
 
-export const STEP_ORDER: readonly StepId[] = ['rewrite', 'retrieve', 'gate', 'generate', 'validate']
+export const STEP_ORDER: readonly StepId[] = ['retrieve', 'gate', 'generate', 'validate']
 
 export const STEP_LABELS: Record<StepId, string> = {
-  rewrite: '改寫問題',
   retrieve: '檢索條文',
   gate: '相關度檢查',
   generate: '產生答案',
@@ -25,7 +24,7 @@ export const STEP_LABELS: Record<StepId, string> = {
 }
 
 /**
- * 事件序列 → 五個步驟的狀態（PipelineSteps 與「為什麼不回答」共用）。
+ * 事件序列 → 四個步驟的狀態（PipelineSteps 與「為什麼不回答」共用）。
  * 拒答時：門檻拒答停在「相關度檢查」（後兩步略過）；模型拒答停在「產生答案」（驗證略過）。
  */
 export function pipelineSteps(state: AskState): PipelineStep[] {

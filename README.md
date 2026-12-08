@@ -54,7 +54,7 @@ flowchart LR
   Data["data.gov.tw open data<br/>refreshed monthly by hand"] -. "fetch → parse → build_index" .-> C
 ```
 
-One question produces these events in order (over SSE), and the "retrieval process" in the UI is drawn from them: rewrite the question → retrieve articles → relevance check → generate the answer → verify citations. Details in [ADR 0006](docs/decisions/0006-sse-api.md).
+One question produces these events in order (over SSE), and the "retrieval process" in the UI is drawn from them: retrieve articles → relevance check → generate the answer → verify citations (question rewriting is off by default and has no step in the UI). Details in [ADR 0006](docs/decisions/0006-sse-api.md).
 
 ## Evaluation
 

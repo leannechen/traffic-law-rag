@@ -105,11 +105,11 @@
   }
 }
 
-/* 桌面：五欄橫排，上方一條進度線 */
+/* 桌面：四欄橫排，上方一條進度線 */
 @media (min-width: 768px) {
   .root {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
   }
 

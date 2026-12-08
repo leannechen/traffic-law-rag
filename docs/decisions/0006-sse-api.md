@@ -26,7 +26,7 @@
 
 - **`answer.delta` 的文字保留原樣的 `[[…]]` 標記**，緊接著送 `answer.citation {marker, chunk_id}`。前端在串流中把標記顯示成不可點的樣式，完成後替換成 CitationBadge。標記一定是完整的（不會被切在兩個 delta 之間）。
 - **`answer.citation.chunk_id` 是「條」（`K0040012:35`），`retrieval.results` 的 `chunk_id` 是檢索到的那一塊（可能是 `K0040012:35-p2`）。** 兩者去掉 `-p{n}` 後即對應同一條。因為模型看到的是整條條文，引用的單位就是條。
-- **`rewrite` 步驟一律送出**（未啟用時摘要為「未啟用」，`rewrite.result` 的查詢只有原始問題），讓畫面的五個步驟固定。`rerank` 沒有做，不送事件。
+- **`rewrite` 步驟一律送出**（未啟用時摘要為「未啟用」，`rewrite.result` 的查詢只有原始問題）。畫面不顯示這一步：預設未啟用，永遠顯示「未啟用」沒有資訊量，所以「檢索過程」與關於頁只有四步（偏離設計稿的五步）；啟用改寫時，改寫後的查詢仍會顯示在檢索結果上方，但改寫的進度與耗時不顯示。`rerank` 沒有做，不送事件。
 - **`retrieval.results` 送前 5 條**（與模型看到的一致），每筆含 `law_name`、`law_short_name`、`source_url`、`amended_date`，卡片不需要再逐筆打 API。`score` 是餘弦相似度。
 - **兩種拒答**：門檻擋下送 `answer.refused {reason: "low_relevance"}`，後面的步驟不送；模型拒答時 `generate` 步驟會先送 `step.completed`（摘要「條文不足，模型拒答」）再送 `answer.refused {reason: "out_of_scope"}`；兩種都帶 `top_score` 與 `threshold`，然後 `run.completed`。
 - **`error` 之後不會有 `run.completed`**，串流直接結束。錯誤之前已送出的 delta 仍然有效，前端應保留並提示「答案不完整」。
