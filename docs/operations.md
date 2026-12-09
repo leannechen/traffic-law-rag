@@ -63,7 +63,7 @@ fly logs --no-tail | grep usage | tail
 
 ## 每月更新資料
 
-見 README 的「每月更新資料」。重點：索引是 artifact，重建後要**發佈成新的 `data-*` Release**（見上方「發佈索引 Release」），再到 Actions 手動觸發部署（或本機 `fly deploy --ha=false`）才會生效；若要更新評估頁，先 `run_generation_eval --publish`（`latest.json` 要 commit 並 push，CD 會把它帶進映像）。
+見 README 的「每月更新資料」。重點：索引是 artifact，重建後要**發佈成新的 `data-*` Release**（見上方「發佈索引 Release」），再到 Actions 手動觸發部署（或本機 `fly deploy --ha=false`）才會生效；每次更新資料都要確認標準答案並重跑評估（步驟見 README）；若要更新評估頁，先 `run_generation_eval --publish`（`latest.json` 要 commit 並 push，CD 會把它帶進映像）。
 
 ## 已知小事
 

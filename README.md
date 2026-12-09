@@ -181,11 +181,19 @@ The law data comes from data.gov.tw and is refreshed by hand once a month (in `b
 ```bash
 uv run python -m app.ingestion.fetch          # download
 uv run python -m app.ingestion.parse          # parse
+uv run python -m eval.make_review             # regenerate the review sheet; git diff shows changed gold articles
 uv run python -m app.ingestion.build_index    # rebuild the index (needs VOYAGE_API_KEY)
-uv run python -m eval.run_generation_eval --name <name> --publish   # optional: update the evaluation page
+uv run python -m eval.run_eval --name <name>                 # rerun the retrieval evaluation
+uv run python -m eval.run_generation_eval --name <name>      # rerun the generation evaluation; --publish updates the evaluation page
 # back in the repo root: publish the new index as a GitHub Release, then deploy
 # (publish commands are in docs/operations.md; deploy via Actions → Run workflow, or fly deploy --ha=false)
 ```
+
+Rerun the evaluation after a data refresh, and first make sure the gold answers are not stale:
+
+- Read `git diff eval/review.md`: where an article behind a gold answer changed, check that question again by hand and update `eval/dataset.jsonl` if needed.
+- Out-of-scope questions do not show up in the diff, so confirm separately that the new articles still do not cover them.
+- If a score moves, first work out whether the law changed, a gold answer is stale, or the system got worse.
 
 ### Cold Start and Cost
 

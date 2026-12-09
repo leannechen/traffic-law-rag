@@ -181,11 +181,19 @@ fly deploy --ha=false      # 一定要單機：速率限制與每日額度存在
 ```bash
 uv run python -m app.ingestion.fetch          # 下載
 uv run python -m app.ingestion.parse          # 解析
+uv run python -m eval.make_review             # 重產審核單，用 git diff 看標準答案條文的變動
 uv run python -m app.ingestion.build_index    # 重建索引（需要 VOYAGE_API_KEY）
-uv run python -m eval.run_generation_eval --name <檔名> --publish   # 選用：更新評估頁
+uv run python -m eval.run_eval --name <檔名>                 # 重跑檢索評估
+uv run python -m eval.run_generation_eval --name <檔名>      # 重跑生成評估；加 --publish 會更新評估頁
 # 回到 repo 根目錄：把新索引發佈成 GitHub Release，再部署
 # （發佈指令見 docs/operations.md；部署可用 Actions → Run workflow，或 fly deploy --ha=false）
 ```
+
+資料更新後要重跑評估，重跑前先確認標準答案沒有過期：
+
+- 看 `git diff eval/review.md`：標準答案引用的條文有變動時，人工重新確認該題，需要時修改 `eval/dataset.jsonl`。
+- 範圍外題目不會反映在 diff 裡，要另外確認新版條文仍然沒有涵蓋。
+- 分數有變時，先分清楚原因是條文改了、標準答案過期，還是系統變差。
 
 ### 冷啟動與成本
 

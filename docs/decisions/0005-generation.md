@@ -84,6 +84,7 @@
 - Step 6 串流時，答案中的引用 id 是**條**，不是切塊；解析 `[[…]]` 要處理標記被切在兩個 delta 之間的情況。
 - `/api/chunks/{id}` 的 `article_text` 可重用 `ChromaArticleSource`。
 - 之後任何改動 prompt、門檻、chunking、模型或檢索，都要重跑 `run_generation_eval` 並與上表比較。
+- 更新條文資料後也要重跑。重跑前先確認標準答案沒有因修法而過期（步驟見 README 的「每月更新資料」）。
 
 ## 後續修訂：prompt v2（不使用 Markdown）
 
