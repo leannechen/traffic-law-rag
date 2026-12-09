@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>交通法規問答｜回答完成・檢索過程展開</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.th-light{--paper:#F6EEE3;--surface:#FCF7F0;--sunken:#EEE2D2;--ink:#1C1917;--ink2:#4F4842;--ink3:#645B53;--rule:#D8C8B4;--rule-strong:#1C1917;--accent:#0B5D66;--accent-soft:#DCEBE8;--on-accent:#FFFFFF;--kicker:#8A1538;--mark:#F4DFA8;--ok:#2E6A39;--ok-soft:#DDEBDD;--warn:#7A5000;--warn-soft:#F6E5BF;--err:#A12A2A;--err-soft:#F6DCD8;--band:#1E2A2E;--on-band:#F6EEE3;--band-ink2:#B9C6C8}
+.th-dark{--paper:#151311;--surface:#1F1B18;--sunken:#2A2420;--ink:#F3EBE1;--ink2:#CFC4B8;--ink3:#A99D91;--rule:#3E3630;--rule-strong:#F3EBE1;--accent:#7CC6C8;--accent-soft:#1D3739;--on-accent:#0F1A1B;--kicker:#E894AB;--mark:#4D3D17;--ok:#86C994;--ok-soft:#1E3322;--warn:#E7BC5E;--warn-soft:#3A2E13;--err:#F09088;--err-soft:#3F1F1D;--band:#0E1517;--on-band:#F3EBE1;--band-ink2:#9FB1B3}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Noto Sans TC', sans-serif; font-size: 16px; line-height: 1.7;">
+<header style="border-bottom: 1px solid var(--rule-strong);">
+<div style="background: var(--band); color: var(--on-band);"><div style="max-width: 1240px; margin: 0 auto; padding: 8px 32px; display: flex; gap: 24px; font-size: 13px;"><span style="font-weight: 700;">收錄：道交處罰條例 · 道安規則 · 事故處理辦法 · 強制險法 · 裁罰基準</span><span style="margin-left: auto; color: var(--band-ink2); font-variant-numeric: tabular-nums;">資料更新：2026-10-05</span></div></div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; gap: 32px;">
+<a href="01-Main.dc.html" style="font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 26px; letter-spacing: 0.1em; color: var(--ink); text-decoration: none;">交通法規資料庫</a>
+<nav aria-label="主選單" style="display: flex; gap: 24px; font-size: 14px; font-weight: 700;"><a href="01-Main.dc.html" aria-current="page" style="color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--accent); padding-bottom: 4px;">問答</a><a href="01-Main.dc.html" style="color: var(--ink2); text-decoration: none; padding-bottom: 4px;">收錄範圍</a><a href="08-Eval.dc.html" style="color: var(--ink2); text-decoration: none; padding-bottom: 4px;">評估結果</a><a href="09-About.dc.html" style="color: var(--ink2); text-decoration: none; padding-bottom: 4px;">關於</a></nav>
+</div>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 0;">
+<section aria-label="你的問題" style="display: flex; flex-direction: column; gap: 10px; padding-bottom: 26px;">
+<p style="margin: 0; color: var(--kicker); font-weight: 700; font-size: 14px;">你的問題</p>
+<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 40px; line-height: 1.35;">強制險可以理賠哪些項目？</h1>
+</section>
+
+<section aria-label="檢索過程" style="border-top: 1px solid var(--rule-strong); padding: 4px 0;">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: 0.2em;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate(90deg);"><path d="m9 6 6 6-6 6"></path></svg>檢索過程<span style="margin-left: auto; font-size: 13px; letter-spacing: 0; color: var(--ink3); font-weight: 400;">收合</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 8px 0 16px;">
+<ol aria-label="處理步驟" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
+<li style="display: flex; flex-direction: column; gap: 6px;">
+<span style="height: 4px; background: var(--accent);"></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{n.label}}</span>
+<span style="font-size: 13px; color: var(--ink2);">{{n.detail}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink3);">{{n.ms}}</span>
+</li>
+</sc-for>
+</ol>
+<div>
+<h3 style="margin: 0 0 6px; font-size: 14px; letter-spacing: 0.2em;">檢索結果</h3>
+<ol style="margin: 0; padding: 0; list-style: none;">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="5">
+<li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) 72px 170px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--rule);">
+<span style="font-family: 'IBM Plex Mono', monospace; color: var(--ink3);">{{r.rank}}</span>
+<span style="font-weight: 700;">{{r.title}}</span>
+<span style="{{r.tagStyle}}">{{r.tag}}</span>
+<span style="display: flex; align-items: center; gap: 8px;"><span style="flex-grow: 1; height: 6px; background: var(--sunken);"><span style="{{r.bar}}"></span></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px;">{{r.score}}</span></span>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<section aria-label="答案" style="border-top: 1px solid var(--rule-strong); padding-top: 18px; display: flex; flex-direction: column; gap: 16px;">
+<h2 style="margin: 0; font-size: 15px; letter-spacing: 0.3em;">答案</h2>
+<p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 21px; line-height: 2;">強制險的給付項目有三項：傷害醫療費用給付、失能給付、死亡給付。 <span style="display: inline-flex; align-items: center; padding: 0 8px; min-height: 28px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: 'Noto Sans TC', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.8; vertical-align: 2px;">強制險法 §27</span></p>
+<p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 21px; line-height: 2;">這些給付項目的等級、金額及審核等事項的標準，由主管機關會同中央交通主管機關視社會及經濟實際情況定之。 <span style="display: inline-flex; align-items: center; padding: 0 8px; min-height: 28px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: 'Noto Sans TC', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.8; vertical-align: 2px;">強制險法 §27</span></p>
+<p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 21px; line-height: 2;">標準修正時，於修正生效日後發生的汽車交通事故，保險人應依修正後的規定辦理保險給付。 <span style="display: inline-flex; align-items: center; padding: 0 8px; min-height: 28px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: 'Noto Sans TC', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.8; vertical-align: 2px;">強制險法 §27</span></p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink3); font-variant-numeric: tabular-nums;">
+<span style="display: inline-flex; align-items: center; gap: 4px; color: var(--ok); font-weight: 700;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>1 個引用皆已驗證</span>
+<span>資料版本 2026-10-05</span><span>耗時 2.6 秒</span>
+<a href="01-Main.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px;">重新提問</a>
+</div>
+</section>
+</div>
+
+<aside aria-label="依據" style="position: sticky; top: 16px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-top: 3px solid var(--ink); padding-top: 10px;"><h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 24px;">依據</h2><span style="font-size: 13px; color: var(--ink3);">已引用 1 · 檢索到 5</span></div>
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+<article style="{{c.cardStyle}}">
+<div style="display: flex; align-items: center; gap: 8px;"><span style="{{c.tagStyle}}">{{c.tag}}</span><h3 style="margin: 0; font-size: 17px;"><a href="05-ArticlePanel.dc.html" style="color: inherit; text-decoration: none;">{{c.title}}</a></h3></div>
+<p style="{{c.textStyle}}">{{c.text}}</p>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--ink3);"><span>最新異動 {{c.date}}</span><span style="display: flex; gap: 16px;"><a href="05-ArticlePanel.dc.html" style="font-weight: 700;">查看全文</a><a href="{{c.url}}" target="_blank" rel="noopener" aria-label="{{c.linkLabel}}">在全國法規資料庫查看 ↗</a></span></div>
+</article>
+</sc-for>
+</aside>
+</main>
+<footer style="margin-top: 56px; border-top: 1px solid var(--rule-strong);"><div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 36px; display: flex; justify-content: space-between; gap: 24px; font-size: 13px; color: var(--ink2);"><p style="margin: 0;">法規資料來源：全國法規資料庫（<a href="https://law.moj.gov.tw/">https://law.moj.gov.tw/</a>），由法務部依政府資料開放授權條款授權使用。</p><p style="margin: 0; font-weight: 700; color: var(--ink);">僅供參考，非法律意見。</p></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = [
+      { pcode: 'D0070001', no: '27', title: '強制險法 第 27 條', cited: true, text: '本保險之給付項目如下：一、傷害醫療費用給付。二、失能給付。三、死亡給付。前項給付項目之等級、金額及審核等事項之標準，由主管機關會同中央交通主管機關視社會及經濟實際情況定之。⋯' },
+      { pcode: 'D0070001', no: '44', title: '強制險法 第 44 條', cited: false, text: '本保險之保險費結構如下：一、預期損失。二、保險人之業務費用。三、安定基金。四、特別補償基金之分攤額。五、費率精算、研究發展、查詢服務、資訊傳輸等健全本保險之費用。前⋯' },
+      { pcode: 'D0070001', no: '29', title: '強制險法 第 29 條', cited: false, text: '被保險人有下列情事之一，致被保險汽車發生汽車交通事故者，保險人仍應依本法規定負保險給付之責。但得在給付金額範圍內，代位行使請求權人對被保險人之請求權：一、飲用酒類或⋯' },
+      { pcode: 'D0070001', no: '46', title: '強制險法 第 46 條', cited: false, text: '保險人經營本保險，應正確記載承保資料及辦理理賠；承保資料應記載內容、理賠程序與第十五條通知之方式及其他應遵行事項之辦法，由主管機關定之。' },
+      { pcode: 'D0070001', no: '39', title: '強制險法 第 39 條', cited: false, text: '特別補償基金之來源如下： 一、本保險之保險費所含特別補償基金分擔額。 二、依第四十二條第二項規定代位求償之所得。 三、基金之孳息。 四、依第十一條第三項規定之所得。 五、其他收入。' }
+    ];
+    const cards = base.map((c, i) => ({
+      title: c.title, text: c.text, date: '2022-06-15',
+      url: 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=' + c.pcode + '&flno=' + c.no,
+      linkLabel: '在全國法規資料庫查看' + c.title + '（另開新視窗）',
+      tag: c.cited ? '已引用' : '檢索到',
+      tagStyle: c.cited ? 'font-size: 12px; font-weight: 700; color: var(--on-accent); background: var(--accent); padding: 1px 8px; white-space: nowrap;' : 'font-size: 12px; font-weight: 700; color: var(--ink2); border: 1px solid var(--ink3); padding: 0 8px; white-space: nowrap;',
+      cardStyle: 'display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; ' + (c.cited ? 'background: var(--surface); border: 1px solid var(--accent); outline: 2px solid var(--accent); outline-offset: -2px;' : 'border: 1px dashed var(--rule);'),
+      textStyle: c.cited ? 'margin: 0; font-family: \'Noto Serif TC\', serif; font-size: 16px; line-height: 1.9;' : 'margin: 0; font-size: 14px; color: var(--ink2);'
+    }));
+    const results = [
+      ['01', '強制險法 §27', '0.56', true], ['02', '強制險法 §44', '0.46', false], ['03', '強制險法 §29', '0.46', false], ['04', '強制險法 §46', '0.45', false], ['05', '強制險法 §39', '0.45', false]
+    ].map(([rank, title, score, cited]) => ({
+      rank, title, score, tag: cited ? '已引用' : '未引用',
+      tagStyle: cited ? 'font-size: 12px; font-weight: 700; color: var(--accent);' : 'font-size: 12px; color: var(--ink3);',
+      bar: 'display: block; height: 6px; width: ' + Math.round(parseFloat(score) * 100) + '%; background: ' + (cited ? 'var(--accent)' : 'var(--ink3)') + ';'
+    }));
+    const nodes = [
+      { label: '改寫問題', detail: '未啟用', ms: '0.0s' },
+      { label: '檢索條文', detail: 'top 5', ms: '0.6s' },
+      { label: '相關度檢查', detail: '最高 0.56 ≥ 門檻 0.40', ms: '0.0s' },
+      { label: '產生答案', detail: '1 個引用', ms: '2.0s' },
+      { label: '驗證引用', detail: '1 / 1 通過', ms: '0.0s' }
+    ];
+    return { themeClass: (this.props.theme ?? 'light') === 'dark' ? 'th-dark' : 'th-light', cards, results, nodes };
+  }
+}
+</script>
+</body>
+</html>
