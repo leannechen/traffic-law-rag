@@ -8,6 +8,7 @@
 - `docs/design/README.md`：設計稿對照表、token、畫板不一致時以誰為準。改前端前必讀。
 - `docs/data-format.md`：資料格式；`docs/operations.md`：部署與維運。
 - `docs/archive/`：專案開始前的實作規格與設計簡報，已封存。實際決定以 ADR 為準。
+- `_private/STATUS.md`（不進版控，有的話）：目前進度與下一步。開工前先讀，收工前更新。
 
 ## 目前狀態
 
