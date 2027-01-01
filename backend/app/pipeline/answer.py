@@ -150,7 +150,7 @@ def answer_question(
 
     citation: CitationCheck = validate_citations(parsed.citations, {a.article_id for a in context})
     cited_texts = [a.text for a in context if a.article_id in set(citation.valid)]
-    numbers: NumberCheck = check_numbers(parsed.text, cited_texts)
+    numbers: NumberCheck = check_numbers(parsed.text, cited_texts, question)
     return AnswerResult(
         **base,
         refused=False,

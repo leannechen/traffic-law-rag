@@ -31,7 +31,7 @@
 - **兩種拒答**：門檻擋下送 `answer.refused {reason: "low_relevance"}`，後面的步驟不送；模型拒答時 `generate` 步驟會先送 `step.completed`（摘要「條文不足，模型拒答」）再送 `answer.refused {reason: "out_of_scope"}`；兩種都帶 `top_score` 與 `threshold`，然後 `run.completed`。
 - **`error` 之後不會有 `run.completed`**，串流直接結束。錯誤之前已送出的 delta 仍然有效，前端應保留並提示「答案不完整」。
 - **429 帶 `Retry-After`（秒）**，CORS 已設定讓前端的 `fetch` 讀得到這個標頭。
-- 驗證步驟只送引用的驗證結果（spec 的 `validate.result` 只有 `valid`／`invalid`）；答案中的**數字檢查**沒有放進事件，結果只記在 server log，供追查。
+- `validate.result` 除了引用的 `valid`／`invalid`，另帶 `numbers: {total, unmatched}`（偏離 spec）。`unmatched` 是答案裡的原文寫法，畫面以引用驗證警告的同一種警告列顯示（設計稿沒有數字警告）。原本只記 server log，使用者看不到對不上的金額。
 - `GET /api/chunks/{chunk_id}`：除了切塊 id，也接受「條 id」（引用事件用的），此時以該條的第一塊的欄位加上整條 `article_text` 回應。
 
 ## 實測

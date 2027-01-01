@@ -62,6 +62,14 @@ test.describe('問答', () => {
     )
   })
 
+  test('答案的金額在引用條文找不到 → 顯示警告', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('textbox', { name: '你的問題' }).fill('金額對不上的測試題')
+    await page.getByRole('button', { name: /提問/ }).click()
+    await expect(page.getByRole('button', { name: '重新提問' })).toBeVisible()
+    await expect(page.getByText('這些數字在引用條文中找不到：9,999 元')).toBeVisible()
+  })
+
   test('串流中可以按「停止」，答案標示為不完整', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('button', { name: new RegExp(DRUNK) }).click()

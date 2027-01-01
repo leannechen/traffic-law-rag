@@ -46,6 +46,7 @@ Q_RED = "紅燈右轉會被罰多少錢？"
 Q_DRUNK = "酒駕被抓到會有什麼處罰？"
 Q_BUS = "公車專用道可以走嗎？"
 Q_WEATHER = "今天天氣怎麼樣？"
+Q_AMOUNT = "金額對不上的測試題"
 
 
 def hit(chunk_id: str, score: float, rank: int) -> RetrievedChunk:
@@ -68,12 +69,14 @@ RESULTS = {
     Q_DRUNK: [hit(f"{PCODE}:35-p1", 0.85, 1), hit(f"{PCODE}:35-p2", 0.80, 2)],
     Q_BUS: [hit(f"{PCODE}:58", 0.55, 1)],
     Q_WEATHER: [hit(f"{PCODE}:58", 0.20, 1)],
+    Q_AMOUNT: [hit(f"{PCODE}:58", 0.70, 1)],
 }
 
 ANSWERS = {
     Q_RED: "測試回答第一段，說明甲[[T0000001:53]]。第二段說明丙[[T0000001:53-1]]。",
     Q_DRUNK: "測試回答：這個行為有處罰規定[[T0000001:35]]。",
     Q_BUS: "[[REFUSE]]",
+    Q_AMOUNT: "測試回答：罰 9,999 元[[T0000001:58]]。",
 }
 
 

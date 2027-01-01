@@ -13,8 +13,9 @@ _NUM = r"[零〇一二兩三四五六七八九十百千萬億\d,]+"
 _UNITS = "立方公分|公里|公分|公尺|公斤|馬力|個月|分鐘|小時|元|年|月|日|天|秒|歲|次|倍|點|人|輛"
 # 數字必須從「數字串的開頭」開始比對，且前面不是「第」：「第一次違反」「第二十次」是序數，不是數量。
 _START = r"(?<![第零〇一二兩三四五六七八九十百千萬億\d,])"
-_FRACTION_RE = re.compile(rf"{_START}({_NUM})分之({_NUM})")
-_QUANTITY_RE = re.compile(rf"{_START}({_NUM})({_UNITS})")
+_GAP = r"[ \t\u00a0\u3000]*"  # 數字與單位之間可能有空格（「9,999 元」）
+_FRACTION_RE = re.compile(rf"{_START}({_NUM}){_GAP}分之{_GAP}({_NUM})")
+_QUANTITY_RE = re.compile(rf"{_START}({_NUM}){_GAP}({_UNITS})")
 
 
 def chinese_to_int(text: str) -> int:
@@ -46,27 +47,38 @@ def chinese_to_int(text: str) -> int:
     return section(text)
 
 
-def extract_quantities(text: str) -> list[str]:
-    """抽出「數字＋單位」並正規化，如「新臺幣一千八百元」→「1800元」、「二分之一」→「1/2」。
+def _find_quantities(text: str) -> list[tuple[str, str]]:
+    """抽出（正規化值, 原文寫法）。"""
+    found: list[tuple[str, str]] = []
 
-    中文與阿拉伯數字寫法不同但數值相同時，會得到相同的結果。
-    """
-    found: list[str] = []
+    def is_ordinal(m: re.Match[str]) -> bool:
+        return m.string[: m.start()].rstrip().endswith("第")  # 「第 2 次」
 
     def fraction(m: re.Match[str]) -> str:
         try:
-            found.append(f"{chinese_to_int(m.group(2))}/{chinese_to_int(m.group(1))}")
+            value = f"{chinese_to_int(m.group(2))}/{chinese_to_int(m.group(1))}"
+            found.append((value, m.group(0)))
         except ValueError:
             pass
         return " "
 
     rest = _FRACTION_RE.sub(fraction, text)
     for m in _QUANTITY_RE.finditer(rest):
+        if is_ordinal(m):
+            continue
         try:
-            found.append(f"{chinese_to_int(m.group(1))}{m.group(2)}")
+            found.append((f"{chinese_to_int(m.group(1))}{m.group(2)}", m.group(0)))
         except ValueError:
             continue
     return found
+
+
+def extract_quantities(text: str) -> list[str]:
+    """抽出「數字＋單位」並正規化，如「新臺幣一千八百元」→「1800元」、「二分之一」→「1/2」。
+
+    中文與阿拉伯數字寫法不同但數值相同時，會得到相同的結果。
+    """
+    return [value for value, _ in _find_quantities(text)]
 
 
 @dataclass(frozen=True)
@@ -87,16 +99,26 @@ def validate_citations(cited: list[str], allowed: set[str]) -> CitationCheck:
 class NumberCheck:
     total: int
     matched: int
-    unmatched: list[str] = field(default_factory=list)
+    unmatched: list[str] = field(default_factory=list)  # 正規化值，評估與 MCP 用
+    unmatched_text: list[str] = field(default_factory=list)  # 答案裡的原文寫法（不重複），畫面用
 
     @property
     def ok(self) -> bool:
         return not self.unmatched
 
 
-def check_numbers(answer: str, cited_texts: list[str]) -> NumberCheck:
-    """答案中的每個數量都必須能在「它引用的條文」中找到（沒有引用就全部找不到）。"""
+def check_numbers(answer: str, cited_texts: list[str], question: str = "") -> NumberCheck:
+    """答案中的每個數量都必須能在「它引用的條文」中找到（沒有引用就全部找不到）。
+
+    例外：複述問題裡的非金額數量（「超速45公里」）不算；金額一律要在條文裡找到。
+    """
     source = {q for t in cited_texts for q in extract_quantities(t)}
-    quantities = extract_quantities(answer)
-    unmatched = [q for q in quantities if q not in source]
-    return NumberCheck(len(quantities), len(quantities) - len(unmatched), unmatched)
+    source |= {q for q in extract_quantities(question) if not q.endswith("元")}
+    quantities = _find_quantities(answer)
+    missing = [(value, raw) for value, raw in quantities if value not in source]
+    return NumberCheck(
+        total=len(quantities),
+        matched=len(quantities) - len(missing),
+        unmatched=[value for value, _ in missing],
+        unmatched_text=list(dict.fromkeys(raw for _, raw in missing)),
+    )

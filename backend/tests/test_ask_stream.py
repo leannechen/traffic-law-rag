@@ -157,6 +157,18 @@ def test_invented_citation_is_reported_as_invalid() -> None:
     assert summary.data.summary == "1 / 2 通過"
 
 
+def test_validate_result_reports_numbers_missing_from_cited_articles() -> None:
+    events = collect("紅燈右轉？", make_deps(FakeLLM("罰 9,999 元[[K:53]]。")))
+    numbers = next(e for e in events if e.type == "validate.result").data.numbers
+    assert (numbers.total, numbers.unmatched) == (1, ["9,999 元"])
+
+
+def test_validate_result_reports_matching_numbers() -> None:
+    events = collect("紅燈右轉？", make_deps(FakeLLM("罰六百元[[K:53]]。")))
+    numbers = next(e for e in events if e.type == "validate.result").data.numbers
+    assert (numbers.total, numbers.unmatched) == (1, [])
+
+
 def test_error_during_the_stream_becomes_an_error_event_and_ends_normally() -> None:
     llm = FakeLLM(ANSWER, chunk_size=2, fail_after=3, error=LLMError("secret details"))
     events = collect("紅燈右轉？", make_deps(llm))
@@ -239,6 +251,8 @@ def test_streaming_and_non_streaming_pipelines_agree(llm_text: str) -> None:
         result = next(e for e in events if e.type == "validate.result").data
         assert result.valid == reference.citations_valid
         assert result.invalid == reference.citations_invalid
+        assert result.numbers.total == reference.numbers_total
+        assert len(result.numbers.unmatched) <= len(reference.numbers_unmatched)
 
 
 def test_answer_cut_off_by_the_length_limit_is_an_error_not_a_complete_answer() -> None:

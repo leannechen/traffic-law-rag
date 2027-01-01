@@ -19,6 +19,8 @@ export function AnswerSection({ state, evidence, selection, dataVersion, onAsk, 
   const { phase, question, segments, cited, validation, totalMs, error } = state
   const streaming = phase === 'streaming'
   const invalidCount = validation?.invalid.length ?? 0
+  const numberCount = validation?.numbers.total ?? 0
+  const unmatched = validation?.numbers.unmatched ?? []
 
   return (
     <section aria-label="答案" className={styles.root}>
@@ -26,6 +28,12 @@ export function AnswerSection({ state, evidence, selection, dataVersion, onAsk, 
       {phase === 'done' && invalidCount > 0 && (
         <p className={styles.warnRow}>
           <span aria-hidden="true">⚠</span>有 {invalidCount} 個引用未通過驗證，請以條文原文為準。
+        </p>
+      )}
+      {phase === 'done' && unmatched.length > 0 && (
+        <p className={styles.warnRow}>
+          <span aria-hidden="true">⚠</span>
+          這些數字在引用條文中找不到：{unmatched.join('、')}。請以條文原文為準。
         </p>
       )}
       {segments.length === 0 && streaming && <p className={styles.waiting}>等待第一段回答…</p>}
@@ -63,6 +71,12 @@ export function AnswerSection({ state, evidence, selection, dataVersion, onAsk, 
           {validation && invalidCount > 0 && (
             <p className={styles.warn}>
               {validation.valid.length} / {validation.valid.length + invalidCount} 個引用通過驗證
+            </p>
+          )}
+          {numberCount > 0 && unmatched.length === 0 && (
+            <p className={styles.ok}>
+              <span aria-hidden="true">✓</span>
+              數字都能在引用條文找到
             </p>
           )}
           <p className={styles.meta}>

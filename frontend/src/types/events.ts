@@ -18,6 +18,13 @@ export type RetrievalItem = {
 export type RefusalReason = 'low_relevance' | 'out_of_scope'
 export type ServerErrorCode = 'llm_error' | 'embedding_error' | 'internal_error' | 'truncated'
 
+export type ValidationResult = {
+  valid: string[]
+  invalid: string[]
+  /** 答案中「數字＋單位」的個數，以及在引用條文找不到的（答案裡的原文寫法） */
+  numbers: { total: number; unmatched: string[] }
+}
+
 type Envelope<T extends string, D> = { type: T; run_id: string; ts: number; data: D }
 
 export type AskEvent =
@@ -32,7 +39,7 @@ export type AskEvent =
       'answer.refused',
       { reason: RefusalReason; top_score: number | null; threshold: number }
     >
-  | Envelope<'validate.result', { valid: string[]; invalid: string[] }>
+  | Envelope<'validate.result', ValidationResult>
   | Envelope<'run.completed', { total_ms: number }>
   | Envelope<'error', { code: ServerErrorCode; message: string }>
 

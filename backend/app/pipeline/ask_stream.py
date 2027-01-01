@@ -28,6 +28,7 @@ from app.schemas.events import (
     ErrorData,
     ErrorEvent,
     Event,
+    NumbersResult,
     RetrievalItem,
     RetrievalResults,
     RetrievalResultsData,
@@ -251,14 +252,21 @@ def _run(question: str, deps: AskDeps, run_id: str, t0: float) -> Iterator[Event
     yield step.started()
     allowed = {a.article_id for a in context}
     check = validate_citations(cited, allowed)
+    numbers = check_numbers(
+        "".join(answer_parts),
+        [a.text for a in context if a.article_id in set(check.valid)],
+        question,
+    )
     yield ValidateResult(
-        run_id=run_id, data=ValidateResultData(valid=check.valid, invalid=check.invalid)
+        run_id=run_id,
+        data=ValidateResultData(
+            valid=check.valid,
+            invalid=check.invalid,
+            numbers=NumbersResult(total=numbers.total, unmatched=numbers.unmatched_text),
+        ),
     )
     yield step.completed(f"{len(check.valid)} / {len(cited)} 通過")
-    numbers = check_numbers(
-        "".join(answer_parts), [a.text for a in context if a.article_id in set(check.valid)]
-    )
-    if numbers.unmatched:  # 不在事件中（spec 的 validate.result 只有引用），記在 log 供追查
+    if numbers.unmatched:  # 畫面會警告；log 保留供追查
         log.warning("run=%s 答案中的數字在引用條文找不到：%s", run_id, numbers.unmatched)
     yield _completed(run_id, t0)
 

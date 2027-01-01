@@ -51,7 +51,11 @@ describe('askReducer', () => {
       { kind: 'text', text: '。' },
     ])
     expect(s.cited).toEqual(['K0040012:53'])
-    expect(s.validation).toEqual({ valid: ['K0040012:53'], invalid: [] })
+    expect(s.validation).toEqual({
+      valid: ['K0040012:53'],
+      invalid: [],
+      numbers: { total: 0, unmatched: [] },
+    })
     expect(s.totalMs).toBe(1300)
     expect(s.steps.retrieve).toMatchObject({ status: 'done', summary: 'top 3' })
   })

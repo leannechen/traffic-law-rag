@@ -4,6 +4,7 @@ import type {
   RetrievalItem,
   ServerErrorCode,
   StepName,
+  ValidationResult,
 } from '../../types/events'
 import { articleIdOf } from './articles'
 
@@ -41,7 +42,7 @@ export type AskState = {
   segments: Segment[]
   cited: string[]
   refusal: { reason: RefusalReason; topScore: number | null; threshold: number } | null
-  validation: { valid: string[]; invalid: string[] } | null
+  validation: ValidationResult | null
   totalMs: number | null
   error: AskError | null
 }

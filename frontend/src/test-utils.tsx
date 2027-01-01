@@ -87,7 +87,11 @@ export function normalRun(): AskEvent[] {
     ev('answer.citation', { marker: '[[K0040012:53]]', chunk_id: 'K0040012:53' }),
     ev('step.completed', { step: 'generate', duration_ms: 1000, summary: '1 個引用' }),
     ev('step.started', { step: 'validate' }),
-    ev('validate.result', { valid: ['K0040012:53'], invalid: [] }),
+    ev('validate.result', {
+      valid: ['K0040012:53'],
+      invalid: [],
+      numbers: { total: 0, unmatched: [] },
+    }),
     ev('step.completed', { step: 'validate', duration_ms: 0, summary: '1 / 1 通過' }),
     ev('run.completed', { total_ms: 1300 }),
   ]

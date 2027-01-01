@@ -105,3 +105,27 @@ def test_ordinals_are_not_quantities() -> None:
     assert extract_quantities("十年內第二次違反") == ["10年"]
     assert extract_quantities("二次以上") == ["2次"]  # 「二次以上」是數量
     assert extract_quantities("第三年") == []
+
+
+@pytest.mark.parametrize("answer", ["罰 9999 元。", "罰 9,999 元。", "罰9999　元。"])
+def test_check_numbers_sees_amounts_written_with_spaces(answer: str) -> None:
+    assert check_numbers(answer, ["處一千八百元罰鍰。"]).unmatched == ["9999元"]
+
+
+def test_spaced_ordinal_is_not_a_quantity() -> None:
+    assert check_numbers("第 2 次違反。", ["違反者處罰。"]).total == 0
+
+
+def test_unmatched_text_keeps_the_wording_of_the_answer_without_duplicates() -> None:
+    result = check_numbers("罰 9,999 元，也就是 9,999 元，扣九分之一。", [])
+    assert result.unmatched_text == ["九分之一", "9,999 元"]
+
+
+def test_non_money_quantity_repeated_from_the_question_is_accepted() -> None:
+    result = check_numbers("超速45公里屬超過四十公里。", ["超過四十公里。"], "超速45公里罰多少？")
+    assert (result.total, result.matched, result.unmatched) == (2, 2, [])
+
+
+def test_amount_from_the_question_is_still_checked() -> None:
+    result = check_numbers("罰9999元。", ["處六百元。"], "是罰9999元嗎？")
+    assert result.unmatched == ["9999元"]
