@@ -14,7 +14,9 @@ const ARTICLES: Record<string, string> = {
   'K0040012:58': '第五十八條全文。',
 }
 
-function run(overrides: { invalid?: string[] } = {}): AskEvent[] {
+function run(
+  overrides: { invalid?: string[]; numbers?: { total: number; unmatched: string[] } } = {},
+): AskEvent[] {
   const invalid = overrides.invalid ?? []
   return [
     ev('run.started', { question: 'Q' }),
@@ -30,6 +32,7 @@ function run(overrides: { invalid?: string[] } = {}): AskEvent[] {
     ev('validate.result', {
       valid: ['K0040012:53', 'K0040012:35'],
       invalid,
+      numbers: overrides.numbers ?? { total: 0, unmatched: [] },
     }),
     ev('run.completed', { total_ms: 1200 }),
   ]
@@ -177,6 +180,28 @@ describe('citation validation', () => {
     expect(badge).toHaveAccessibleDescription(/不在這次檢索到的條文中/)
     expect(badge).toHaveTextContent('⚠')
     expect(screen.queryByText(/皆已驗證/)).not.toBeInTheDocument()
+  })
+})
+
+describe('number validation', () => {
+  it('warns about numbers that are not in the cited articles', async () => {
+    setup(run({ numbers: { total: 3, unmatched: ['9,999 元', '7 點'] } }))
+    await finish()
+    expect(screen.getByText(/這些數字在引用條文中找不到：9,999 元、7 點/)).toBeInTheDocument()
+    expect(screen.queryByText('數字都能在引用條文找到')).not.toBeInTheDocument()
+  })
+
+  it('confirms when every number is found', async () => {
+    setup(run({ numbers: { total: 2, unmatched: [] } }))
+    await finish()
+    expect(screen.getByText('數字都能在引用條文找到')).toBeInTheDocument()
+    expect(screen.queryByText(/這些數字在引用條文中找不到/)).not.toBeInTheDocument()
+  })
+
+  it('says nothing about numbers when the answer has none', async () => {
+    setup(run())
+    await finish()
+    expect(screen.queryByText(/數字/, { selector: 'p' })).not.toBeInTheDocument()
   })
 })
 

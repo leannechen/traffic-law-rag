@@ -119,7 +119,11 @@ describe('檢索過程 (desktop)', () => {
       ev('rewrite.result', { queries: ['紅燈右轉會被罰多少錢？'] }),
       ev('retrieval.results', { items: [item('K0040012:53', 1, 0.9)] }),
       ev('answer.delta', { text: '答[[K0040012:53]]' }),
-      ev('validate.result', { valid: ['K0040012:53'], invalid: [] }),
+      ev('validate.result', {
+        valid: ['K0040012:53'],
+        invalid: [],
+        numbers: { total: 0, unmatched: [] },
+      }),
       ev('run.completed', { total_ms: 1000 }),
     ])
     await ask()
@@ -133,7 +137,11 @@ describe('檢索過程 (desktop)', () => {
       ev('rewrite.result', { queries: ['闖紅燈 處罰', '紅燈 右轉'] }),
       ev('retrieval.results', { items: [item('K0040012:53', 1, 0.9)] }),
       ev('answer.delta', { text: '答[[K0040012:53]]' }),
-      ev('validate.result', { valid: ['K0040012:53'], invalid: [] }),
+      ev('validate.result', {
+        valid: ['K0040012:53'],
+        invalid: [],
+        numbers: { total: 0, unmatched: [] },
+      }),
       ev('run.completed', { total_ms: 1000 }),
     ])
     await ask()

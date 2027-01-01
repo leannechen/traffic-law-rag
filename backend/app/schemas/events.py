@@ -68,9 +68,15 @@ class AnswerRefusedData(BaseModel):
     threshold: float
 
 
+class NumbersResult(BaseModel):
+    total: int  # 答案中「數字＋單位」的個數
+    unmatched: list[str]  # 在引用條文找不到的，保留答案裡的原文寫法
+
+
 class ValidateResultData(BaseModel):
     valid: list[str]
     invalid: list[str]
+    numbers: NumbersResult
 
 
 class RunCompletedData(BaseModel):
